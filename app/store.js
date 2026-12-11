@@ -1,7 +1,7 @@
 // Saved CVs in this browser's localStorage. Nothing is sent anywhere.
 // What is read back goes through cleanCv(); a damaged entry is kept aside, not lost.
 
-import { cleanCv, defaultCv, LIMITS } from "./model.js";
+import { cleanCv, defaultCv, isEmptyCv, LIMITS } from "./model.js";
 
 export const STORAGE_KEY = "ats-cv-builder";
 const BROKEN_KEY = `${STORAGE_KEY}-unreadable`;
@@ -54,7 +54,11 @@ export function createStore(storage, uiLang = "en") {
     /** Returns false when the browser refused (storage full or blocked). */
     save(state) {
       try {
-        storage.setItem(STORAGE_KEY, JSON.stringify(cleanState(state)));
+        const clean = cleanState(state);
+        // Nothing is stored (first visit, or after "Delete all") and every CV is still empty:
+        // there is nothing to keep, so nothing is written.
+        if (clean.cvs.every(isEmptyCv) && storage.getItem(STORAGE_KEY) === null) return true;
+        storage.setItem(STORAGE_KEY, JSON.stringify(clean));
         return true;
       } catch {
         return false;

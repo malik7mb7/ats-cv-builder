@@ -10,7 +10,11 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
 // Only the app's own files are served.
-const ALLOWED = /^\/(index\.html|app\/[A-Za-z0-9-]+\.js|css\/[A-Za-z0-9-]+\.css)$/;
+const ALLOWED = /^\/(index\.html|app\/[A-Za-z0-9-]+\.js|app\/vendor\/arabic-kit\/text\.js|css\/[A-Za-z0-9-]+\.css)$/;
+
+// Each of the browser apps by malik7mb7 has its own port. Saved data is kept per address
+// (host and port), so two apps on one address would share it.
+export const DEFAULT_PORT = 8095;
 
 export function createAppServer(root = ROOT) {
   return createServer(async (req, res) => {
@@ -32,6 +36,6 @@ export function createAppServer(root = ROOT) {
 }
 
 if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url))) {
-  const port = Number(process.env.PORT) || 8080;
+  const port = Number(process.env.PORT) || DEFAULT_PORT;
   createAppServer().listen(port, "127.0.0.1", () => console.log(`Open http://127.0.0.1:${port}/`));
 }

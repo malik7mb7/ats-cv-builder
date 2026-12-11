@@ -87,6 +87,11 @@ test("noncharacters such as U+FFFE and U+FFFF are removed: XML does not allow th
   assert.deepEqual(cv.basics.links, ["a.example"]);
 });
 
+test("a scheme followed by digits is not taken for a host and port", () => {
+  for (const bad of ["javascript:1/alert(document.domain)", "data:1/x", "vbscript:80", "javascript:80", "JAVASCRIPT:1/x"]) assert.equal(cleanLink(bad), "", bad);
+  for (const good of ["localhost:8095/", "localhost:3000", "example.com:8080", "my-site.example.org:443/cv", "LOCALHOST:80/x"]) assert.equal(cleanLink(good), good, good);
+});
+
 test("links keep web, mail and phone addresses and drop other schemes", () => {
   assert.equal(cleanLink("linkedin.com/in/example"), "linkedin.com/in/example");
   assert.equal(cleanLink("https://example.com/a"), "https://example.com/a");
@@ -94,6 +99,7 @@ test("links keep web, mail and phone addresses and drop other schemes", () => {
   assert.equal(cleanLink("example.com:8080/x"), "example.com:8080/x");
   for (const bad of ["javascript:alert(1)", "JavaScript:alert(1)", "data:text/html,x", "vbscript:x", "file:///c/x"]) assert.equal(cleanLink(bad), "", bad);
   const cv = cleanCv({ ...defaultCv("en", "l1"), basics: { links: ["javascript:alert(1)", "github.com/example"] }, projects: [{ name: "P", link: "data:x" }] });
+  assert.deepEqual(cleanCv({ ...defaultCv("en", "l2"), basics: { links: ["javascript:1/alert(1)", "example.com"] } }).basics.links, ["example.com"]);
   assert.deepEqual(cv.basics.links, ["github.com/example"]);
   assert.equal(cv.projects[0].link, "");
 });

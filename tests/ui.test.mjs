@@ -3,10 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { KEYS, t, hasString } from "../app/i18n.js";
 import { checkCv } from "../app/checks.js";
-import { createAppServer } from "../scripts/serve.mjs";
+import { createAppServer, DEFAULT_PORT } from "../scripts/serve.mjs";
 
 const appDir = new URL("../app/", import.meta.url);
-const sources = readdirSync(appDir).map((f) => [f, readFileSync(new URL(f, appDir), "utf8")]);
+const sources = readdirSync(appDir, { recursive: true })
+  .map((f) => f.replaceAll("\\", "/"))
+  .filter((f) => f.endsWith(".js"))
+  .map((f) => [f, readFileSync(new URL(f, appDir), "utf8")]);
 const page = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 test("no source file parses strings as HTML or code, or talks to the network", () => {
@@ -23,7 +26,9 @@ test("no source file parses strings as HTML or code, or talks to the network", (
 test("the page's security policy blocks every request and inline code", () => {
   assert.match(page, /default-src 'none'/);
   assert.match(page, /connect-src 'none'/);
-  assert.match(page, /img-src 'none'/);
+  // The only image is the empty data: icon; without data: here the browser logs a policy error on every load.
+  assert.match(page, /img-src data:;/);
+  assert.match(page, /<link rel="icon" href="data:,">/);
   assert.match(page, /form-action 'none'/);
   assert.doesNotMatch(page, /https?:\/\/|<style|<script>| style=| on\w+=/);
 });
@@ -74,6 +79,8 @@ test("the local server serves only the app's own files", async () => {
     const ok = async (path) => (await fetch(base + path)).status;
     assert.equal(await ok("/"), 200);
     assert.equal(await ok("/app/main.js"), 200);
+    assert.equal(await ok("/app/vendor/arabic-kit/text.js"), 200);
+    assert.equal(await ok("/app/vendor/arabic-kit/README.md"), 404);
     assert.equal(await ok("/css/styles.css"), 200);
     assert.equal(await ok("/package.json"), 404);
     assert.equal(await ok("/examples/lina-haddad-en.json"), 404);
@@ -109,4 +116,12 @@ test("the page code keeps tabs apart, keeps Delete all, and stays usable by keyb
   assert.match(main, /addEventListener\("afterprint"/);
   // Findings say their level in words, not only by colour.
   assert.match(main, /L\(`level_\$\{f\.level\}`\)/);
+});
+
+test("the server has its own default port, and the README names it", () => {
+  // Not 8080: the browser keeps saved data per address, so apps on the same port share it.
+  assert.equal(DEFAULT_PORT, 8095);
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  assert.match(readme, /Open http:\/\/127\.0\.0\.1:8095\//);
+  assert.doesNotMatch(readme, /127\.0\.0\.1:8080/);
 });

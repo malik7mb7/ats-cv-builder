@@ -396,8 +396,8 @@ function dataPanel() {
     el("p", { class: "hint" }, L("dataNote")),
     button("deleteAll", () => {
       if (!window.confirm(L("confirmDeleteAll"))) return;
-      // Nothing is written back afterwards: the empty CV shown next is saved only once
-      // the person types in it.
+      // Nothing is written back afterwards: the store does not save CVs that are all empty
+      // while nothing is stored, so the empty CV shown next is saved only once it has content.
       cancelSave();
       store.clear();
       state = { ...state, cvs: [], currentId: "" };

@@ -2,7 +2,7 @@
 // The app only lists them. It never adds them to the CV, and the screen says to add a word
 // only if it is true for the person.
 
-import { searchKey } from "./vendor-arabic.js";
+import { searchKey } from "./vendor/arabic-kit/text.js";
 import { cvText } from "./render.js";
 
 const STOP_EN = new Set(
@@ -15,7 +15,7 @@ const STOP_EN = new Set(
     "knowledge new well using use based least minimum need needs needed seeking seek want ideal").split(" "),
 );
 
-// Arabic stop words, written in their search-key form (see vendor-arabic.js).
+// Arabic stop words, written in their search-key form (see vendor/arabic-kit/text.js).
 const STOP_AR = new Set(
   ("في من الى إلى على عن مع او أو و ثم ان أن إن كان كانت يكون تكون هذا هذه ذلك تلك التي الذي الذين اللذين ما لا لم لن " +
     "قد كل بعض غير بين عند حتى اي أي اذا إذا كما لدى لديه لديها نحن هو هي هم انت أنت يجب ضمن خلال حول مثل ايضا أيضا\u064B " +

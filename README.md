@@ -24,10 +24,12 @@ The terminal shows:
 > ats-cv-builder@0.1.0 start
 > node scripts/serve.mjs
 
-Open http://127.0.0.1:8080/
+Open http://127.0.0.1:8095/
 ```
 
 Open that address in your browser. Press `Ctrl+C` in the terminal to stop the server. To use another port, set the `PORT` environment variable, for example `PORT=3000 npm start` in bash.
+
+The default port is 8095, not the common 8080. The browser keeps saved data per address (host and port), so two apps served on the same address would share their saved data. Each browser app by malik7mb7 has its own port for this reason. If you change the port, the CVs saved at the old address do not appear at the new one; export a JSON backup first.
 
 The server listens on your own computer only (`127.0.0.1`) and serves only the app's own files.
 
@@ -153,9 +155,9 @@ All outputs are made from one ordered list of blocks (`app/layout.js`), so the c
 ## Privacy
 
 - No server, no account and no tracking.
-- The page's Content Security Policy includes `connect-src 'none'`, so the browser blocks requests from the app's scripts. You can check this in the network panel of your browser's developer tools.
+- The page's Content Security Policy includes `connect-src 'none'`, so the browser blocks requests from the app's scripts. Images are allowed only as `data:` addresses, for the empty page icon; the app shows no images. You can check this in the network panel of your browser's developer tools.
 - Your CVs are saved in the browser's `localStorage` on your device. They are not encrypted.
-- **Delete all my data from this browser** removes every CV the app saved. The data stays deleted. The empty CV shown afterwards is saved only when you type in it.
+- **Delete all my data from this browser** removes every CV the app saved. The data stays deleted. The empty CV shown afterwards is not saved, also when you change a setting or the interface language. It is saved once it has content.
 - Links other than web addresses, `mailto:` and `tel:` (for example `javascript:` or `data:`) are dropped when you save, import or export.
 - Characters that XML does not allow (U+FFFE, U+FFFF and U+FDD0 to U+FDEF) are removed.
 
@@ -188,9 +190,9 @@ npm test
 The end of the output looks like this (the time differs on each run):
 
 ```text
-ℹ tests 93
+ℹ tests 100
 ℹ suites 0
-ℹ pass 93
+ℹ pass 100
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
@@ -198,7 +200,7 @@ The end of the output looks like this (the time differs on each run):
 ℹ duration_ms 390.5648
 ```
 
-The tests run in Node.js and do not replace a check of the interface in a browser. To check this README:
+The tests run in Node.js and do not replace a check of the interface in a browser. CI runs them on Ubuntu and Windows with Node.js 22 and 24. CI has no browser job, so the print layout, the right-to-left display and the download buttons are checked by hand. To check this README:
 
 ```bash
 npm run readme:check
@@ -215,6 +217,7 @@ Project layout:
 | `app/jsonresume.js` | JSON Resume export and import |
 | `app/checks.js` | The checks |
 | `app/keywords.js` | The job-ad comparison |
+| `app/vendor/arabic-kit/` | `text.js` from arabic-kit v0.1.2, unchanged, for matching Arabic words |
 | `app/i18n.js` | Interface text in English and Arabic |
 | `app/store.js`, `app/model.js` | Saving and cleaning the data |
 | `scripts/` | The local server and the README check |

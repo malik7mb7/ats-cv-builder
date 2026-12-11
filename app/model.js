@@ -60,6 +60,10 @@ const bullets = (value) =>
     .filter(Boolean);
 const oneOf = (values, value, fallback) => (values.includes(value) ? value : fallback);
 
+// "example.com:8080/x" or "localhost:3000" is a host and port, not a scheme. A name with no dot,
+// as in "javascript:1/x", is not a host.
+const HOST_PORT = /^(?:localhost|[a-z0-9-]+(?:\.[a-z0-9-]+)+):\d+(\/|$)/i;
+
 /**
  * A link as typed ("linkedin.com/in/x", a web address, "mailto:" or "tel:"). Any other scheme, such as
  * "javascript:" or "data:", is dropped: links are printed as text, but an exported file may be
@@ -68,7 +72,7 @@ const oneOf = (values, value, fallback) => (values.includes(value) ? value : fal
 export function cleanLink(value) {
   const s = cleanText(value, 500);
   const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(s);
-  if (scheme && !/^(https?|mailto|tel)$/i.test(scheme[1]) && !/^[a-z0-9.-]+:\d+(\/|$)/i.test(s)) return "";
+  if (scheme && !/^(https?|mailto|tel)$/i.test(scheme[1]) && !HOST_PORT.test(s)) return "";
   return s;
 }
 

@@ -76,6 +76,28 @@ test("the store saves, loads and clears only its own keys", () => {
   assert.deepEqual([...storage.data.keys()], ["other"]);
 });
 
+test("after Delete all, an empty CV is not written back until it has content", () => {
+  const storage = memoryStorage();
+  const store = createStore(storage, "en");
+  const state = store.load();
+  const cv = currentCv(state);
+  cv.basics.name = "Lina Haddad";
+  store.save(state);
+  store.clear();
+  const fresh = store.load();
+  currentCv(fresh);
+  fresh.uiLang = "ar"; // the language button, New CV, Add and the check boxes all save
+  assert.equal(store.save(fresh), true);
+  assert.equal(storage.getItem(STORAGE_KEY), null);
+  currentCv(fresh).basics.name = "Omar Karim";
+  assert.equal(store.save(fresh), true);
+  assert.equal(createStore(storage).load().cvs[0].basics.name, "Omar Karim");
+  // Saved data that the person empties by hand is still written, so the old text does not come back.
+  currentCv(fresh).basics.name = "";
+  store.save(fresh);
+  assert.equal(createStore(storage).load().cvs[0].basics.name, "");
+});
+
 test("unreadable saved data is set aside, not thrown away", () => {
   const storage = memoryStorage({ [STORAGE_KEY]: "{broken" });
   const store = createStore(storage);
