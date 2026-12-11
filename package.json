@@ -1,0 +1,36 @@
+{
+  "name": "ats-cv-builder",
+  "version": "0.1.0",
+  "description": "Build an Arabic or English CV in your browser that applicant tracking systems can read. Offline, no account, your data stays on your device.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "malik7mb7",
+  "homepage": "https://github.com/malik7mb7/ats-cv-builder#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/malik7mb7/ats-cv-builder.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "readme:check": "node scripts/readme-check.mjs README.md"
+  },
+  "keywords": [
+    "cv",
+    "resume",
+    "cv-builder",
+    "resume-builder",
+    "ats",
+    "arabic",
+    "rtl",
+    "bilingual",
+    "docx",
+    "json-resume",
+    "offline",
+    "privacy"
+  ]
+}

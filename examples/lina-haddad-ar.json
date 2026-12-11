@@ -1,0 +1,68 @@
+{
+  "basics": {
+    "name": "لينا حداد",
+    "label": "محاسبة أولى",
+    "email": "lina.haddad@example.com",
+    "phone": "+962 7 9000 0000",
+    "url": "linkedin.com/in/example-lina-haddad",
+    "summary": "محاسبة بخبرة سبع سنوات في إقفال الحسابات الشهرية وإقرارات ضريبة المبيعات والتحضير للتدقيق لدى شركات تجارية في الأردن.",
+    "location": { "city": "عمّان، الأردن" },
+    "profiles": []
+  },
+  "work": [
+    {
+      "name": "شركة المثال التجارية",
+      "position": "محاسبة أولى",
+      "location": "عمّان، الأردن",
+      "startDate": "2021-03",
+      "highlights": [
+        "إقفال الحسابات الشهرية في خمسة أيام عمل بدلاً من تسعة.",
+        "إعداد إقرارات ضريبة المبيعات الربعية والرد على استفسارات دائرة الضريبة.",
+        "تدريب محاسبَين جديدين على نظام المحاسبة."
+      ]
+    },
+    {
+      "name": "شركاء التدقيق النموذجي",
+      "position": "مساعدة مدقق حسابات",
+      "location": "عمّان، الأردن",
+      "startDate": "2018-07",
+      "endDate": "2021-02",
+      "highlights": [
+        "فحص الضوابط والأرصدة لـ 15 عميلاً في قطاعي التجزئة والخدمات اللوجستية.",
+        "إعداد أوراق عمل التدقيق وفق المعايير الدولية لإعداد التقارير المالية (IFRS)."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "جامعة المثال",
+      "studyType": "بكالوريوس محاسبة",
+      "location": "إربد، الأردن",
+      "startDate": "2014-09",
+      "endDate": "2018-06",
+      "highlights": ["التقدير: جيد جداً"]
+    }
+  ],
+  "skills": [
+    { "name": "المحاسبة", "keywords": ["IFRS", "ضريبة المبيعات", "الإقفال الشهري", "التسويات البنكية"] },
+    { "name": "البرامج", "keywords": ["Excel", "SAP Business One", "Power BI"] }
+  ],
+  "languages": [
+    { "language": "العربية", "fluency": "اللغة الأم" },
+    { "language": "الإنجليزية", "fluency": "بطلاقة" }
+  ],
+  "certificates": [
+    { "name": "محاسب إداري معتمد (CMA)", "issuer": "IMA", "date": "2022-11" }
+  ],
+  "projects": [],
+  "x-ats-cv-builder": {
+    "version": 1,
+    "lang": "ar",
+    "dateStyle": "month",
+    "monthNames": "levant",
+    "educationFirst": false,
+    "details": { "nationality": "أردنية", "visa": "", "notice": "شهر واحد", "licence": "" },
+    "extra": [],
+    "current": { "work": [true, false], "education": [false] }
+  }
+}
